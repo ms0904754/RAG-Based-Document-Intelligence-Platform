@@ -60,13 +60,11 @@ public class DocumentController {
                 System.out.println("----------------------------------------------");
             }
 
-            // create ai documents with metadata
 
             List<org.springframework.ai.document.Document> aiDocuments = new ArrayList<>();
 
             for (String chunk : textChunks) {
-                // Attach the S3 URL to every chunk so the AI knows exactly where this text came
-                // from
+                // Attach the S3 URL to every chunk so the AI knows exactly where this text came from
                 org.springframework.ai.document.Document aiDoc = new org.springframework.ai.document.Document(
                         chunk,
                         Map.of("source_file", file.getOriginalFilename(), "s3_url", s3Url));
