@@ -5,7 +5,7 @@ spring:
     datasource:
         url: ${url}
         username: ${username}
-        password: ${password}
+        password: "YOUR_PASSWORD_HERE"
         driver-class-name: org.postgresql.Driver
     
     jpa:
@@ -18,10 +18,13 @@ spring:
     
     ai:
      openai:
-        api-key: ${GEMINI_API_KEY}
-        base-url: https://generativelanguage.googleapis.com/v1beta/openai/
-        embedding:
-            enabled: false 
+        api-key: "YOUR_KEY_HERE"
+        base-url: "YOUR_KEY_HERE"
+        chat:
+	 options:
+		model: gemini-3.5-flash
+	embedding:
+		enabled: false
      vectorstore:
         pgvector:
           initialize-schema: true
@@ -30,10 +33,10 @@ spring:
 aws:
   region: ${AWS_REGION:ap-south-1}
   s3:
-   bucket-name: ${AWS_S3_BUCKET_NAME}
+   bucket-name: "YOUR_BUCKETNAME_HERE"
   credentials:
-   access-key: ${AWS_ACCESS_KEY_ID}
-   secret-key: ${AWS_SECRET_ACCESS_KEY}
+   access-key: "YOUR_KEY_HERE"
+   secret-key: "YOUR_KEY_HERE"
     
 springdoc:
     swagger-ui:
